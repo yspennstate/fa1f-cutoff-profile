@@ -1,0 +1,666 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\Pr}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\ws}{\star}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Var}{Var}
+
+\title[Cutoff profile of FA-1f at every density]{The cutoff profile of the one-dimensional Fredrickson--Andersen one spin facilitated model at every density}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\subjclass[2020]{60K35, 82C22, 60J27, 60F05}
+\keywords{Fredrickson--Andersen model, kinetically constrained models, cutoff, total variation profile, front, central limit theorem}
+
+\begin{document}
+
+\begin{abstract}
+We prove that the one-dimensional Fredrickson--Andersen one spin facilitated model has cutoff with a Gaussian profile at every infection density $q\in(0,1)$. On a segment of length $L$ whose two boundary sites are infected, the total variation distance to equilibrium from the worst initial configuration tends at time $L/(2w)+a\sqrt L$ to $\Phi(-2w^{3/2}a/\sigma)$, where $\Phi$ is the standard normal distribution function and $w>0$ and $\sigma>0$ are the speed and the diffusion coefficient of a front. The same limit holds on the cycle, and a one-front limit holds when only one boundary site is infected. Cutoff was previously known for $q$ above a threshold, without a profile. The input is a central limit theorem with positive variance for a front with an arbitrary configuration behind it, together with uniqueness of the invariant law seen from the front. The two ends of a finite infected cluster on the line have asymptotically independent Gaussian fluctuations.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+We first describe the model and the finite chains, then what was known, the results and the idea of the proof.
+
+\subsection{The model}
+A configuration on a set of sites is a map $\eta$ to $\{0,1\}$; the site $x$ is \emph{infected} if $\eta_x=0$ and \emph{healthy} if $\eta_x=1$. Fix $q\in(0,1)$ and put $p=1-q$. In the Fredrickson--Andersen one spin facilitated model (FA-1f)~\cite{FA84} each site carries a Poisson clock of rate one. When the clock at $x$ rings and at least one of $x-1,x+1$ is infected, $\eta_x$ is replaced by a fresh variable which is $0$ with probability $q$ and $1$ with probability $p$; otherwise nothing happens. Let $\pi$ be the product measure under which each site is infected with probability $q$. It is reversible for the dynamics.
+
+We study three finite chains. On the segment $\{1,\dots,L\}$ the sites $0$ and $L+1$ are \emph{walls}: they are never updated and each is either infected or healthy. We take either two infected walls, or an infected wall at $0$ and a healthy wall at $L+1$. In both cases the chain is irreducible on $\{0,1\}^L$ with stationary measure $\pi_L$, the restriction of $\pi$. On the cycle $\Z/L\Z$ we take the chain on the set $\Omega^*$ of configurations with at least one infected site, with stationary measure $\pi^*=\pi(\,\cdot\mid\Omega^*)$. For the segment let
+\[
+d_L(t)=\max_{\eta(0)}\bigl\|\mathrm{law}(\eta(t))-\pi_L\bigr\|,
+\]
+where $\|\mu-\mu'\|=\max_A|\mu(A)-\mu'(A)|$, and let $d^{\circ}_L(t)$ be the same quantity for the cycle, with $\pi^*$ and $\eta(0)\in\Omega^*$.
+
+\subsection{What was known}
+Martinelli, Shapira and Toninelli~\cite[Section~1.1]{MST25} consider the chain on a segment with infected walls, or conditioned to have an infected site, note that its mixing time is linear in $L$, and write that ``one expects the cutoff phenomenon (see e.g.~[\dots]) to occur for all $q>0$. The cutoff has been proven in~[\dots] for $q$ not too small.'' The second citation is Ertul's theorem~\cite[Theorem~2.2]{Ert22}: there is $\bar q<1$, about $0.76$, such that for $q>\bar q$ the segment with two infected walls has cutoff at $L/(2v)$ with a window of order $\sqrt L$, where $v$ is the speed of a front; see also~\cite[Theorem~7.21]{HTbook}. No limit of $d_L$ inside the window is given there.
+
+The proof rests on the study of a \emph{front}, the leftmost infected site of a configuration on $\Z$ which is healthy to the left of it. For $q>\bar q$, Blondel, Deshayes and Toninelli~\cite[Theorems~2.1 and~2.2]{BDT19} proved that the configuration seen from the front has a unique invariant law, and that the front satisfies a law of large numbers and a central limit theorem whose variance is not shown to be positive; the convergence to the invariant law there has a rate of the form $\exp(-ce^{(\log t)^{1/4}})$. Ertul~\cite[Theorems~5.1 and~5.3]{Ert22} proved the corresponding central limit theorem and rate, uniformly in the initial configuration, for a front with an infected wall behind it, again for $q>\bar q$. For the East model, Ganguly, Lubetzky and Martinelli~\cite[Section~4.2]{GLM15} proved cutoff from a central limit theorem for its front, with the Gaussian profile~\cite[(4.12)]{GLM15} when the limit variance is positive.
+
+We prove that cutoff occurs at every $q\in(0,1)$ and that its profile is Gaussian. At every such $q$, the author proved in~\cite{Shm} that every stationary law of the configuration seen from a front has positive speed~\cite[Theorem~1.5]{Shm}, and that the distance from a given site to the nearest infected site has a uniform exponential moment~\cite[Proposition~4.1]{Shm}. These two statements give exponential relaxation of local functions~\cite[Theorem~1.3]{Shm}, but say nothing about the fluctuations of a front or about the finite chains at times of order $L$.
+
+\subsection{Results}
+Start FA-1f on $\Z$ from a configuration with $\eta_x=1$ for all $x<0$ and $\eta_0=0$, arbitrary to the right. Let $X_t$ be the leftmost infected site at time $t$, let $D_t=-X_t$ be the \emph{advance} of the front, and let $\xi_t=(\eta_{X_t+i}(t))_{i\ge0}$ be the configuration seen from the front. Put $a_q=-\log p$ and
+\begin{equation}\label{eq:vq}
+v_q=\Bigl(\tfrac{\sqrt{a_qp^2q+4q^2}-\sqrt{a_qp^2q}}{2}\Bigr)^2>0 ,
+\end{equation}
+the lower bound of~\cite[Theorem~1.5]{Shm} for the speed.
+
+\begin{theorem}\label{thm:front}
+Let $q\in(0,1)$.
+\begin{enumerate}
+\item[(a)] The process $\xi$ has exactly one stationary law $\nu$. There is $c_0>0$ such that for all initial configurations and all $t\ge1$ the law of $(\xi_t(0),\dots,\xi_t(\lfloor c_0t\rfloor))$ is within total variation distance
+\[
+C\exp\bigl(-c\exp((\log t)^{1/4}/2)\bigr)
+\]
+of the law of these coordinates under $\nu$.
+\item[(b)] The number $w=q-p\,\nu(\xi(1)=0)$ satisfies $v_q\le w\le q$, and, for every initial configuration, $\Pr(|D_t-wt|\ge y)\le Ce^{-y^2/(Ct)}$ when $t\ge1$ and $0\le y\le t$.
+\item[(c)] There is $\sigma>0$ such that $(D_t-wt)/(\sigma\sqrt t)$ converges in law to a standard normal variable, uniformly in the initial configuration.
+\end{enumerate}
+\end{theorem}
+
+In words, at every density the front forgets the configuration it started from, moves at a positive speed and has Gaussian fluctuations of order $\sqrt t$. The constants $w=w(q)$ and $\sigma=\sigma(q)$ of Theorem~\ref{thm:front} are used in the rest of the paper, and $\Phi$ is the standard normal distribution function. Throughout, $C$ and $c$ are positive constants depending only on $q$ whose value may change from line to line.
+
+\begin{theorem}\label{thm:cutoff}
+Let $q\in(0,1)$ and $a\in\mathbb R$.
+\begin{enumerate}
+\item[(a)] On the segment with two infected walls,
+\[
+\lim_{L\to\infty}d_L\Bigl(\frac{L}{2w}+a\sqrt L\Bigr)=\Phi\Bigl(-\frac{2w^{3/2}a}{\sigma}\Bigr).
+\]
+\item[(b)] On the cycle, $d^{\circ}_L\bigl(L/(2w)+a\sqrt L\bigr)$ has the same limit.
+\item[(c)] On the segment with an infected wall at $0$ and a healthy wall at $L+1$,
+\[
+\lim_{L\to\infty}d_L\Bigl(\frac{L}{w}+a\sqrt L\Bigr)=\Phi\Bigl(-\frac{w^{3/2}a}{\sigma}\Bigr).
+\]
+\end{enumerate}
+\end{theorem}
+
+For example, taking $a=0$ in part (a), at time $L/(2w)$ the worst distance to equilibrium on a long segment is close to $1/2$, whatever $q$ is.
+Since $d_L(t)$ is nonincreasing in $t$, part (a) says that for every $\varepsilon\in(0,1)$ the mixing time $t_{\mathrm{mix}}(\varepsilon)=\inf\{t:d_L(t)\le\varepsilon\}$ equals
+\[
+\frac{L}{2w}+\frac{\sigma}{2w^{3/2}}\,\Phi^{-1}(1-\varepsilon)\,\sqrt L+o(\sqrt L);
+\]
+in particular the window has order exactly $\sqrt L$. Theorem~\ref{thm:cutoff} proves the expectation quoted above for the segment with one or two infected walls, and gives the same limit on the cycle. The segment with two healthy walls, conditioned to have an infected site, is not covered.
+
+The next theorem concerns a finite set of infected sites on $\Z$. At every $q$, the leftmost and rightmost of them move apart linearly in time~\cite[Theorem~6.2]{MST25}. Let $l_t$ and $r_t$ be the leftmost and rightmost infected sites at time $t$ and put $D^-_t=l_0-l_t$, $D^+_t=r_t-r_0$.
+
+\begin{theorem}\label{thm:ends}
+Let $\eta(0)$ have finitely many infected sites, at least one. As $t\to\infty$, the pair
+\[
+\Bigl(\frac{D^-_t-wt}{\sigma\sqrt t},\ \frac{D^+_t-wt}{\sigma\sqrt t}\Bigr)
+\]
+converges in law to two independent standard normal variables, uniformly over all such $\eta(0)$. Consequently $(r_t-l_t-(r_0-l_0)-2wt)/(\sigma\sqrt{2t})$ converges to a standard normal variable.
+\end{theorem}
+
+The last statement describes a window at the typical position of an edge.
+
+\begin{theorem}\label{thm:local}
+Let $\eta(0)$ be a configuration on $\Z$ with a rightmost infected site $r_0$, let $f$ be a local function, $a\in\mathbb R$, and $x_t=\lfloor r_0+wt+a\sqrt t\rfloor$. Then, uniformly over such $\eta(0)$,
+\[
+\E f\bigl(\eta_t(x_t+\cdot)\bigr)\to\Phi\Bigl(-\frac a\sigma\Bigr)\pi(f)+\Phi\Bigl(\frac a\sigma\Bigr)f(\mathsf h),
+\]
+where $\mathsf h$ is the configuration with every site healthy.
+\end{theorem}
+
+\subsection{The obstruction and the idea}
+In~\cite{BDT19} and~\cite{Ert22} the infected sites needed for relaxation behind a front are produced by comparing FA-1f with a threshold contact process, and the comparison is used only for $q>\bar q$. We use instead that every site a front has passed keeps an infected site nearby, with exponentially small failure probability (Proposition~\ref{prop:persist}). This follows from the positivity of the speed~\cite[Theorem~1.5]{Shm} at every $q$. The coupling of~\cite[Section~6]{BDT19} then runs at every $q$: the relaxation statements it rests on assume $q>1/2$, and the block argument of Blondel, Cancrini, Martinelli, Roberto and Toninelli~\cite[Section~3]{BCMRT13} gives what is needed without that condition. The mixing rate so obtained is integrable in time, so $X_t+wt$ is a martingale up to a bounded term. Gaussian concentration and the central limit theorem follow, and the variance is positive because a front stays where it is up to time $n$ with probability at least $e^{-2n}$.
+
+For the profile one has to control two fronts that run towards each other across a healthy stretch of $g$ sites. Ertul~\cite[Section~6]{Ert22} already uses that fronts which have not met behave as independent fronts. In the graphical construction this is exact: while the two fronts are more than two sites apart, a ring changes at most one of them, so the first time $\tau$ at which their advances add up to $g-K$ has the law of the same time for two independent fronts $D^{1},D^{2}$. In particular
+\begin{equation}\label{eq:idea}
+\Pr(\tau>t)\le\Pr\bigl(D^1_t+D^2_t<g-K\bigr).
+\end{equation}
+With $K=(\log L)^2$ nothing on the scale $\sqrt L$ is lost after $\tau$, only the longest healthy stretch matters, and~\eqref{eq:idea} with Theorem~\ref{thm:front} gives the profile. Figure~\ref{fig:two} shows the two fronts.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.75cm,y=1cm]
+\draw (0,0)--(16,0);
+\filldraw (0,0) circle (2.2pt) node[below=3pt] {$0$};
+\filldraw (16,0) circle (2.2pt) node[below=3pt] {$L+1$};
+\draw[line width=3pt] (0,0)--(4.5,0);
+\draw[line width=3pt] (11.5,0)--(16,0);
+\filldraw[fill=white] (4.5,0) circle (2.5pt) node[above=4pt] {$X^1_r$};
+\filldraw[fill=white] (11.5,0) circle (2.5pt) node[above=4pt] {$X^2_r$};
+\draw[->] (4.8,-0.25)--(6.3,-0.25);
+\draw[->] (11.2,-0.25)--(9.7,-0.25);
+\draw[<->] (0,-0.75)--(4.5,-0.75) node[midway,below] {$D^1_r$};
+\draw[<->] (11.5,-0.75)--(16,-0.75) node[midway,below] {$D^2_r$};
+\node[above] at (8,0.3) {never infected so far};
+\end{tikzpicture}
+\caption{Schematic of the segment with two infected walls, started all healthy, at a time $r$ before $\tau$. The thick parts have been visited by one of the two fronts; the thin part between $X^1_r$ and $X^2_r$ is still healthy. The two fronts use different clocks while this part has at least two sites.}
+\label{fig:two}
+\end{figure}
+
+Section~\ref{sec:fronts} defines front processes with walls and derives the exponential moment bounds. Section~\ref{sec:blocks} is the relaxation estimate from configurations with dense infections. Section~\ref{sec:seen} proves Theorem~\ref{thm:front}, Section~\ref{sec:ends} Theorems~\ref{thm:ends} and~\ref{thm:local}, and Section~\ref{sec:cutoff} Theorem~\ref{thm:cutoff}. Appendix~\ref{app:notation} lists the notation.
+
+\section{Fronts with walls}\label{sec:fronts}
+
+All processes are built from one family of rate one Poisson clocks, each ring carrying an independent coin equal to $0$ with probability $q$; at a ring at $x$ the value of the coin is written at $x$ if a neighbour of $x$ is infected. An influence can travel $k$ sites in a given direction during a time interval of length $t$ only along $k$ successive rings, an event of probability at most $\Pr(\mathrm{Poisson}(t)\ge k)$. We call this \emph{finite speed}.
+
+\subsection{Front processes}
+Let $b\in\Z\cup\{\infty\}$. A \emph{front process} is FA-1f on the sites $x<b$, with a wall at $b$ when $b<\infty$, started from a configuration with a leftmost infected site $X_0\le b$; the case $X_0=b$ is allowed when the wall is infected. Its front $X_t$ is the leftmost infected site, an infected wall included, and $D_t=X_0-X_t$. Mirror images, in which the front is the rightmost infected site and moves to the right, are also called front processes. The configuration seen from the front is $\xi(i)=\eta_{X+i}$, $i\ge0$, where we write the symbol $\ws_0$ (infected wall) or $\ws_1$ (healthy wall) at the wall and at all positions beyond it. The set $E$ of such sequences is compact for the product topology, and by finite speed $\xi$ is a Feller process on $E$. Let $E_0\subset E$ be the closed invariant set of states with an infected wall or no wall.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.62cm,y=1cm]
+\draw (-0.5,0)--(14,0);
+\foreach \i in {0,...,3} {\filldraw[fill=black!15] (\i,0) circle (4pt);}
+\filldraw (4,0) circle (4pt) node[above=6pt] {$X$};
+\foreach \i in {5,7,8,11} {\filldraw[fill=black!15] (\i,0) circle (4pt);}
+\foreach \i in {6,9,10} {\filldraw (\i,0) circle (4pt);}
+\draw[line width=2pt] (12,-0.35)--(12,0.35) node[above] {$b$};
+\draw[->] (3.6,0.3) .. controls (3.2,0.55) .. (3,0.25) node[left=10pt,above=4pt] {rate $q$};
+\draw[<->] (4,-0.5)--(11,-0.5) node[midway,below] {$\xi(0),\dots,\xi(7)$};
+\node[below] at (1.5,-0.3) {healthy};
+\end{tikzpicture}
+\caption{A front process with its wall at $b$. Black sites are infected, grey sites healthy. The front $X$ is the leftmost infected site; it advances to the left at rate $q$ and retreats at rate $p$ when its right neighbour is infected. The state $\xi$ records the sites from $X$ to the wall, followed by the wall symbol.}
+\label{fig:front}
+\end{figure}
+
+The front moves one step to the left at rate $q$ (Figure~\ref{fig:front}). It moves one step to the right at rate $p$ if it is not at the wall and the next site, or the wall there, is infected. It does not move otherwise. Hence the drift of $X$ is
+\[
+V(\xi)=-q+p\,\ind\bigl\{\xi(0)=0,\ \xi(1)\in\{0,\ws_0\}\bigr\},
+\]
+a continuous function on $E$ (here $\ind$ is an indicator), $X_t-X_0-\int_0^tV(\xi_s)\,ds$ is a martingale with second moment at most $t$, and the number of jumps of $X$ up to time $t$ is dominated by a Poisson variable of mean $t$.
+
+In~\cite{Shm} infected sites carry the value $1$ and the front moves to the right; the statements used from there are the mirror images of the following.
+
+\begin{theorem}[{\cite[Theorem~1.5]{Shm}}]\label{thm:speed}
+Every stationary law $\mu$ of a front process without a wall satisfies $\mu(V)\le-v_q$, with $v_q$ as in~\eqref{eq:vq}.
+\end{theorem}
+
+\subsection{Exponential moment of the advance}
+The next two statements extend the speed bound to fronts with walls and turn it into a tail estimate.
+\begin{lemma}\label{lem:nowall}
+A stationary law $\mu$ on $E$ gives no mass to states with a wall at finite distance from the front. Consequently $\mu(V)\le-v_q$.
+\end{lemma}
+
+\begin{proof}
+Fix the type of the wall and consider the states at distance $n<\infty$ from it, $n=b-X$. They form an invariant countable chain with states $(n,\xi(1),\dots,\xi(n-1))$, where $n\ge1$, together with the state $n=0$ if the wall is infected. It is irreducible: from any state one may infect the site next to the front and then heal the front, which lowers $n$, until $n$ is $1$ (healthy wall) or $0$ (infected wall), and every transition can be undone. It is non-explosive, since $n$ increases at rate at most one. Let $\pi_{n-1}$ be the product measure of $\xi(1),\dots,\xi(n-1)$ and put $m(n,\xi)=p^{-n}\pi_{n-1}(\xi)$ for $n\ge1$, and $m(0)=1/q$. The chain is reversible with respect to $m$. Indeed, if the front steps to the right from a state with $n\ge2$ and $\xi(1)=0$, then
+\[
+m(n,\xi)\,p=p^{1-n}\,q\,\pi_{n-2}(\xi(2),\dots)=m\bigl(n-1,\xi(2),\dots\bigr)\,q ,
+\]
+and the right side is the rate of the reverse step. For an infected wall and $n=1$ both sides are $m(1)\,p=1=m(0)\,q$. The other transitions change one of the sites $1,\dots,n-1$ with a neighbour infected, and these are reversible for $\pi_{n-1}$ with the values of the front and of the wall as boundary conditions. Since $p<1$, $m$ has infinite total mass, so this chain has no invariant probability.
+
+Therefore $\mu$ is carried by the states without a wall. These are invariant, and Theorem~\ref{thm:speed} applies.
+\end{proof}
+
+\begin{proposition}\label{prop:moment}
+There are $\kappa,\lambda,C>0$, depending only on $q$, such that
+\[
+\sup_{\xi\in E}\E_\xi\,e^{\kappa(X_t-X_0)}\le Ce^{-\lambda t}\qquad(t\ge0).
+\]
+Consequently, with $v_1=\min\{\lambda/(2\kappa),1\}$, $\sup_{\xi\in E}\Pr_\xi(D_t\le v_1t)\le Ce^{-\lambda t/2}$.
+\end{proposition}
+
+\begin{proof}
+Without a wall the first bound is contained in the proof of~\cite[Proposition~4.1]{Shm}. The same compactness argument works on all of $E$. If no time $T$ had $\E_\xi\frac1T\int_0^TV(\xi_s)\,ds\le-v_q/2$ for all $\xi\in E$, a limit of occupation measures along a sequence $T\to\infty$ would be a stationary law $\mu$ with $\mu(V)\ge-v_q/2$, against Lemma~\ref{lem:nowall}. Fix such a $T$, so that $\E_\xi(X_T-X_0)\le-v_qT/2$ for every $\xi$. The number of jumps is dominated by a Poisson variable of mean $T$, so Taylor's formula gives $\E_\xi e^{\kappa(X_T-X_0)}\le1-\kappa v_qT/2+C_T\kappa^2<1$ for $\kappa>0$ small. Iterating with the Markov property, and bounding the motion over the remaining time by the Poisson variable, gives the first bound. The second follows from Markov's inequality.
+\end{proof}
+
+\subsection{Infected sites persist}
+Let $\Lambda$ be $\Z$, a half line or a finite segment, each finite end carrying a wall (infected or healthy), or a cycle. Let $\dist_x(\eta)$ be the distance from $x$ to the nearest infected site, infected walls included. On $\Z$ and on long cycles the next proposition follows from~\cite[Proposition~4.1]{Shm} by Markov's inequality; walls require Proposition~\ref{prop:moment}.
+
+\begin{proposition}\label{prop:persist}
+There is $A=A(q)$ such that for all such $\Lambda$, all $x$, all $\eta$ with $\dist_x(\eta)<\infty$, all $t\ge0$ and all $n\ge0$,
+\[
+\Pr_\eta\bigl(\dist_x(\eta_t)\ge n\bigr)\le Ae^{-\kappa n}\bigl(1+e^{\kappa\dist_x(\eta)-\lambda t}\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+We may take $n\ge2$. Cut $\Lambda$ at $x$; a cycle of length $L$ becomes a segment of $L-1$ sites with the site $x$ as a wall at both ends. As long as $\eta_x=1$, each side of $x$ evolves as FA-1f with a healthy wall at $x$. For a side which contains an infected site, or has an infected wall, let $y$ be the one nearest to $x$. Let $F$ be the front process started at $y$, running towards $x$ and beyond, whose configuration behind the front is that of $\eta$ on this side, whose wall is the far end of the side (for a cycle, the other copy of $x$, healthy), and which is healthy between $y$ and $x$, $x$ included. Give $F$ the clocks and coins of $\eta$ on the side and at $x$.
+
+While $\eta_x=1$, the processes $F$ and $\eta$ agree on the side and at $x$. To see this, note that $F_x$ can first become $0$ only by a ring at $x$ with coin $0$, at a moment when $F$ is healthy on the other side of $x$; the infected neighbour that $F$ needs is then on the side in question, where $F=\eta$, and $\eta_x$ becomes $0$ at the same ring.
+
+On the event that $\eta_x=1$ throughout $[0,t]$, take the side on which $\dist_x(\eta)$ is attained. There $\dist_x(\eta_t)\ge n$ forces the front that started at distance $\dist_x(\eta)$ from $x$ to be at distance at least $n$ at time $t$. By Proposition~\ref{prop:moment} this has probability at most $Ce^{-\kappa(n-\dist_x(\eta))-\lambda t}$.
+
+On the complement, if $\eta_x(t)=0$ there is nothing to prove, and if $\eta_x(t)=1$ there is a last ring $s\le t$ at $x$ at which $x$ turned from infected to healthy. At that moment some neighbour $y$ of $x$ is infected. If $y$ is a wall, $\dist_x\le1<n$ for all later times. Otherwise the front from the side of $y$, restarted at time $s$, is at distance one from $x$, and it has to be at distance at least $n$ at time $t$, so $X_t-X_s\ge n-1$. The clocks after $s$ are independent of the past. Applying Proposition~\ref{prop:moment} at each ring at $x$ and integrating over the rings, the probability of this case is at most $\int_0^tCe^{-\kappa(n-1)-\lambda(t-s)}\,ds\le(C/\lambda)e^{-\kappa(n-1)}$.
+\end{proof}
+
+\begin{corollary}\label{cor:visited}
+Let $\tau$ be a stopping time with $\eta_\tau(x)=0$ and $s\ge0$ a fixed time. Then $\Pr\bigl(\tau\le s,\ \dist_x(\eta_s)\ge n\bigr)\le2Ae^{-\kappa n}$.
+\end{corollary}
+
+\begin{proof}
+Apply the strong Markov property at $\tau$ and Proposition~\ref{prop:persist} with $\dist_x=0$.
+\end{proof}
+
+\section{Relaxation from dense infections}\label{sec:blocks}
+
+For $\ell$ large compared with $\log L$, a configuration in which every site is within $\ell/28$ of an infected site relaxes after a time $s$ which is large compared with $\ell\log L$ and may be much smaller than $L$. This is the only mixing estimate used later.
+
+\begin{proposition}\label{prop:relax}
+Let $\Lambda$ be either a segment of $L$ sites with a wall at each end, at least one of them infected, or the cycle $\Z/L\Z$, and let $\pi_\Lambda$ be $\pi_L$, respectively $\pi^*$. There are $C,\ell_0$ depending only on $q$ such that for all integers $\ell_0\le\ell\le L$, all $\zeta$ with $\max_{y\in\Lambda}\dist_y(\zeta)\le\ell/28$, and all $s\ge0$,
+\[
+\bigl\|\mathrm{law}_\zeta(\eta_s)-\pi_\Lambda\bigr\|\le\delta(L,\ell,s),
+\]
+where
+\[
+\delta(L,\ell,s)=C\Bigl[L^2se^{-\kappa\ell/28}+\exp\bigl(CLe^{-s/(C\ell)}-s/C\bigr)+Lp^\ell\Bigr].
+\]
+\end{proposition}
+
+The argument is the block argument of~\cite[Section~3]{BCMRT13}, with Proposition~\ref{prop:persist} supplying the infected sites; on a cycle it is close to~\cite[Section~5]{Shm}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:relax}]
+Every third of every block keeps an infected site for the whole time, with high probability. So the dynamics cannot be told apart from one which is not allowed to empty a block, and that one mixes block by block.
+
+We take $\ell_0=182$. Cut $\Lambda$ into $k\le L/\ell$ blocks of consecutive sites with lengths in $[\ell,2\ell]$; a cycle with $L<2\ell$ is a single block. Cut each block into six consecutive intervals of length at least $\lfloor\ell/6\rfloor$, the \emph{sixths}, and call the unions of the sixths $1$ and $2$, $3$ and $4$, $5$ and $6$ the \emph{thirds} (Figure~\ref{fig:block}). Each sixth contains a ball of radius $\rho=\lfloor\ell/13\rfloor$, and $\rho\ge\ell/14$. Let $S_6$ be the set of configurations with an infected site in every sixth, $S_3$ the same for thirds, and $S_1$ for blocks, and let $G=\{\eta_u\in S_3\text{ for all }u\in[0,s]\}$. Note that $\zeta\in S_6$.
+
+At the centre $y$ of such a ball, Proposition~\ref{prop:persist} gives $\Pr(\dist_y(\eta_u)>\rho)\le Ae^{-\kappa\rho}(1+e^{\kappa\ell/28})\le2Ae^{-\kappa\rho/2}$, since $\rho-\ell/28\ge\rho/2$. Hence $\Pr(\eta_u\notin S_6)\le12Ake^{-\kappa\rho/2}$. In a configuration of $S_6$ every third has two infected sites, so one flip cannot lead out of $S_3$. Thus $G$ can fail only at a ring occurring while the configuration is outside $S_6$, and so
+\[
+\Pr(G^c)\le L\int_0^s\Pr(\eta_u\notin S_6)\,du\le CL^2se^{-\kappa\ell/28}.
+\]
+
+Let $\hat\eta$ be the dynamics in which the flips leading out of $S_1$ are suppressed. It is reversible for $\hat\pi=\pi_\Lambda(\,\cdot\mid S_1)$. No flip leads out of $S_1$ from a configuration of $S_3$, so $\eta$ and $\hat\eta$, built from the same clocks and coins, agree on $G$. Now $\hat\pi$ is the product over the blocks of $\pi$ conditioned on an infected site in the block, and the Dirichlet form of $\hat\eta$ is at least the sum over the blocks of the Dirichlet forms of FA-1f on the block with healthy walls, restricted to configurations with an infected site; infected sites outside the block only weaken the constraint. By~\cite[Proposition~3.4]{BCMRT13} (the gap bound goes back to~\cite[Theorem~6.4]{CMRT09}) each block chain has spectral gap at least $c(q)>0$ and satisfies a logarithmic Sobolev inequality $\Ent(f^2)\le C|B|\,\mathcal D_B(f)$, where $B$ is the block and $\mathcal D_B$ its Dirichlet form. Both properties pass to products, so $\hat\eta$ has gap at least $1/C$ and $\Ent(f^2)\le2C\ell\,\hat{\mathcal D}(f)$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.6cm,y=1cm]
+\draw (0,0)--(18,0);
+\foreach \i in {0,3,6,9,12,15,18} {\draw (\i,-0.12)--(\i,0.12);}
+\foreach \i in {1,...,6} {\node[below] at (3*\i-1.5,-0.1) {sixth \i};}
+\foreach \i/\x in {1/3,2/9,3/15} {\draw[<->] (\x-3,0.55)--(\x+3,0.55) node[midway,above] {third \i};}
+\foreach \i in {1.5,4.5,7.5,10.5,13.5,16.5} {\draw[line width=2.5pt] (\i-0.8,0)--(\i+0.8,0);}
+\end{tikzpicture}
+\caption{One block of length between $\ell$ and $2\ell$. A ball of radius $\rho$ (thick) sits in each sixth. An infected site in every ball gives two infected sites in every third, so that one flip cannot empty a third.}
+\label{fig:block}
+\end{figure}
+
+Let $(\hat P_t)$ be its semigroup, $|f|\le1$ and $g=f-\hat\pi(f)$. By Gross's theorem~\cite{Gross,DSC96}, $\hat P_{s/2}$ maps $L^2(\hat\pi)$ into $L^r(\hat\pi)$ with norm at most one for $r=1+e^{s/(2C\ell)}$. Writing $\hat P_s=\hat P_{s/2}\hat P_{s/2}$ and using the gap on one of the two factors,
+\[
+|\hat P_sg(\zeta)|\le\hat\pi(\zeta)^{-1/r}\,\|\hat P_{s/2}g\|_{L^2(\hat\pi)}\le\exp\Bigl(L\log\frac1{\min(p,q)}\,e^{-s/(2C\ell)}-\frac{s}{2C}\Bigr).
+\]
+Finally $\|\hat\pi-\pi_\Lambda\|=\pi_\Lambda(S_1^c)\le Ckp^{\ell}$, since a block is entirely healthy with probability at most $p^\ell$, and on the cycle the conditioning on $\Omega^*$ costs a factor at most $1/q$. The proposition follows from
+\[
+\bigl|\E_\zeta f(\eta_s)-\pi_\Lambda(f)\bigr|\le2\Pr(G^c)+|\hat P_sg(\zeta)|+|\hat\pi(f)-\pi_\Lambda(f)|.\qedhere
+\]
+\end{proof}
+
+\section{The configuration seen from a front}\label{sec:seen}
+
+In this section all states are in $E_0$: the wall is infected or absent. Positions are counted from the front. Theorem~\ref{thm:front} is the case without a wall of Propositions~\ref{prop:couple} and~\ref{prop:clt}.
+
+\begin{proposition}\label{prop:couple}
+Let $v_1$ be as in Proposition~\ref{prop:moment} and $c_0=v_1/8$. There are $C,c>0$ such that for all $\xi,\xi'\in E_0$ and all $t\ge1$ the laws at time $t$ of $(\xi_t(0),\dots,\xi_t(\lfloor c_0t\rfloor))$, from $\xi$ and from $\xi'$, differ in total variation by at most
+\[
+\phi(t)=C\exp\bigl(-c\exp((\log t)^{1/4}/2)\bigr).
+\]
+\end{proposition}
+
+The coupling follows~\cite[Section~6]{BDT19}; the infected sites come from Corollary~\ref{cor:visited} and the relaxation from Proposition~\ref{prop:relax}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:couple}]
+The two copies run independently until time $t_0$. After that we make repeated trials of length $\Delta$, each in two stages: first the copies are made to agree far behind their fronts, then on the whole interval up to the front. A trial succeeds with a small probability, agreement once obtained is rarely lost, and there are many trials.
+
+Let $t$ be large and set
+\[
+R=\frac{v_1t}4,\quad s_1=\bigl\lceil e^{(\log t)^{1/4}}\bigr\rceil,\quad s_2=\bigl\lceil(\log s_1)^3\bigr\rceil,\quad\Delta=s_1+s_2,\quad\ell_1=\bigl\lceil\sqrt{s_1}\bigr\rceil,\quad\ell_2=\bigl\lceil(\log s_1)^{3/2}\bigr\rceil,
+\]
+\[
+N=\Bigl\lfloor\frac{v_1t}{400\,\Delta}\Bigr\rfloor,\qquad t_n=t-(N-n)\Delta,\qquad R_n=R-40(n+1)\Delta\qquad(0\le n\le N).
+\]
+Then $t_0\ge(1-v_1/400)t$ and $R_N\ge c_0t$. Run the two copies, started from $\xi$ and $\xi'$, independently up to time $t_0$, and build a coupling on $[t_0,t]$ step by step. Let $M_n$ be the event that at time $t_n$ the two states seen from the front agree on $[0,R_n]$, wall symbols included. Let $H_n$ be the event that in both copies $-2t\le X_{t_n}-X_0\le-v_1t_n$ and $\dist_y(\eta_{t_n})\le\ell_1/28$ for all $y\in[X_{t_n},X_{t_n}+R]$.
+
+\emph{The event $H_n$ is likely.} Take $X_0=0$. By finite speed and Proposition~\ref{prop:moment}, $-2t\le X_{t_n}\le-v_1t_n$ outside an event of probability $Ce^{-ct}$. Then $X_{t_n}+R<0$, so every $y\in[X_{t_n},X_{t_n}+R]$ has been infected by time $t_n$: the front has passed it. By Corollary~\ref{cor:visited} and a union bound over $y\in[-2t,0]$,
+\[
+\Pr(H_n^c)\le C\bigl(e^{-ct}+te^{-\kappa\ell_1/28}\bigr).
+\]
+On $H_n$ the walls are at distance at least $v_1t_n>R$ from the fronts.
+
+\emph{Agreement is kept.} On $M_n$ run both copies, seen from their fronts, with the same clocks and coins for time $\Delta$. Outside an event of probability $e^{-c\Delta}$ no chain of $10\Delta$ successive rings arrives from the right of $R_n-1$, and then the two states agree to the left of $R_n-10\Delta-1$ and the two fronts make the same jumps. A second Poisson estimate, for the jumps of the front, shows that there are at most $10\Delta$ of them outside an event of probability $e^{-c\Delta}$. Since $R_{n+1}=R_n-40\Delta$, the event $M_{n+1}$ then holds.
+
+\emph{A new agreement.} Suppose that $M_n$ fails and $H_n$ holds, condition on the configurations at time $t_n$ and place both fronts at $0$. In a first stage of length $s_1$ consider one copy and let $Y$ be the position of its front at the end. Let $\Lambda=[10s_1,R-10s_1]$ and $U=[20s_1,R-20s_1]$. Let $\eta^{\Lambda}$ be the dynamics in $\Lambda$ with infected walls and $\eta^{\mathrm f}$ the dynamics to the left of an infected wall at $10s_1$. These use disjoint sets of clocks, hence are independent. By finite speed, outside an event of probability $e^{-cs_1}$ we have $\eta=\eta^{\Lambda}$ on $U$, $\eta=\eta^{\mathrm f}$ to the left of $5s_1$, and $Y$ is the front of $\eta^{\mathrm f}$, with $|Y|\le4s_1$. The walls of $\eta^\Lambda$ only add infected sites, so Proposition~\ref{prop:relax} applies to it with $(L,\ell,s)=(|\Lambda|,\ell_1,s_1)$. Therefore the joint law of $Y$ and the values of $\eta_{s_1}$ on $U$ is within
+\[
+\delta_1=C\bigl(\delta(R,\ell_1,s_1)+e^{-cs_1}\bigr)
+\]
+of the product of the law of $Y$ with $\pi_U$, and $\delta_1\to0$, because $\ell_1$ grows faster than any power of $\log t$. Let $J=[30s_1,R-30s_1]$. For $|Y|\le10s_1$ the set $Y+J$ lies in $U$, and $\pi$ is translation invariant, so the law of the window $J$ \emph{seen from the front} at time $s_1$ is within $2\delta_1$ of $\pi_J$. Couple the two windows maximally, so that they differ with probability at most $4\delta_1$, and complete each copy from its conditional law given its window.
+
+Let $S$ be the event that the two windows are equal and that in both copies $\dist_y(\eta_{s_1})\le\ell_2/28$ for all $y\in[Y,Y+40s_1]$, where $Y$ is the front of the copy concerned. For $y\in[0,50s_1]$ the initial distance is at most $\ell_1/28$ by $H_n$, and $\kappa\ell_1/28\le\lambda s_1$, so Proposition~\ref{prop:persist} gives $\Pr(\dist_y(\eta_{s_1})>\ell_2/28)\le2Ae^{-\kappa\ell_2/28}$. For $y\in[Y,0)$ the front has passed $y$ and Corollary~\ref{cor:visited} applies. A union over $O(s_1)$ sites shows that the distances are as required except with probability $Cs_1e^{-\kappa\ell_2/28}+e^{-cs_1}\to0$. Hence $\Pr(S)\ge1/2$ for large $t$. On $S$ the first copy has an infected site within $\ell_2/28$ of position $\lfloor30.5s_1\rfloor$ from its front, say at distance $k\in[30s_1,31s_1]$, and since $k$ lies in $J$, so has the second.
+
+In a second stage, of length $s_2$, place both fronts at $0$ again (Figure~\ref{fig:trial}). Let $Q$ be the event that there is no ring at the positions $-1,0,k$, the same event for both copies, with $\Pr(Q)=e^{-3s_2}$. On $S\cap Q$ both fronts stay at $0$ and the positions $0$ and $k$ stay infected. Conditionally on $S\cap Q$, the segment $[1,k-1]$ evolves by FA-1f with infected walls, independently of the sites to the right of $k$. By Proposition~\ref{prop:relax} with $(L,\ell,s)=(k-1,\ell_2,s_2)$, its law at time $s_2$ is within
+\[
+\delta_2=\max_{\ell_2\le L\le31s_1}\delta(L,\ell_2,s_2)
+\]
+of $\pi$ in each copy, and $\delta_2\to0$. Couple these segments maximally. To the right of $k$ use common clocks and coins: the copies agree on $[k,R-30s_1]$ at the start, hence on $[k,R-30s_1-10s_2]$ at the end, outside an event of probability $e^{-cs_2}$. On $Q^c$ run each copy with its conditional law. Since $R_{n+1}\le R-80\Delta$, the event $M_{n+1}$ then holds with probability at least
+\[
+\Pr(S)\,e^{-3s_2}\bigl(1-2\delta_2-e^{-cs_2}\bigr)\ge\theta_t,\qquad\theta_t=e^{-3s_2}/4 .
+\]
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.78cm,y=1cm]
+\draw (-0.6,0)--(15.6,0);
+\filldraw (0,0) circle (2.5pt) node[below=3pt] {$0$};
+\filldraw (4,0) circle (2.5pt) node[below=3pt] {$k$};
+\draw (3,-0.12)--(3,0.12) node[above] {$30s_1$};
+\draw (12,-0.12)--(12,0.12) node[above] {$R-30s_1$};
+\draw (15,-0.12)--(15,0.12) node[above] {$R$};
+\draw[line width=2.5pt] (3,0)--(12,0);
+\draw[<->] (0,-0.75)--(4,-0.75) node[midway,below] {coupled by relaxation};
+\draw[<->] (4,-0.75)--(12,-0.75) node[midway,below] {agree since the first stage};
+\end{tikzpicture}
+\caption{The two stages of a trial, seen from the fronts. After the first stage the two copies agree on the thick window and both have an infected site at $k$. During the second stage the clocks at $-1$, $0$ and $k$ do not ring, and the segment $[1,k-1]$ is coupled by Proposition~\ref{prop:relax}.}
+\label{fig:trial}
+\end{figure}
+
+\emph{Iteration.} The events $M_n$ and $H_n$ are determined at time $t_n$. The two steps above give
+\[
+\Pr(M_{n+1}^c)\le e^{-c\Delta}+\Pr(H_n^c)+(1-\theta_t)\Pr(M_n^c),
+\]
+and therefore
+\[
+\Pr(M_N^c)\le e^{-\theta_tN}+N\bigl(e^{-c\Delta}+\max_n\Pr(H_n^c)\bigr).
+\]
+Here $\theta_t=t^{-o(1)}$ and $N=t^{1-o(1)}$, so $e^{-\theta_tN}\le e^{-\sqrt t}$, and the rest is at most $\phi(t)$. Since $R_N\ge c_0t$, $M_N$ contains the asserted agreement, and therefore the two laws differ by at most $\phi(t)$. Small $t$ are covered by the constant $C$.
+\end{proof}
+
+\begin{proposition}\label{prop:clt}
+\begin{enumerate}
+\item[(a)] There is exactly one stationary law $\nu$ on $E_0$; it has no wall, and $w=-\nu(V)$ satisfies $v_q\le w\le q$.
+\item[(b)] $\sup_{\xi\in E_0}\Pr_\xi(|D_t-wt|\ge y)\le Ce^{-y^2/(Ct)}$ for $t\ge1$ and $0\le y\le t$.
+\item[(c)] The function $u(\xi)=\int_0^\infty\bigl(P_tV(\xi)+w\bigr)dt$, where $(P_t)$ is the semigroup of $\xi$, is bounded and continuous on $E_0$, and $M_t=X_t-X_0+wt+u(\xi_t)-u(\xi_0)$ is a martingale. With $g(\xi)=\E_\xi M_1^2$ and $\sigma^2=\nu(g)$ we have $\sup_{\xi\in E_0}|P_tg(\xi)-\sigma^2|\to0$.
+\item[(d)] $\sigma>0$, and $\sup_{\xi\in E_0}\sup_{a\in\mathbb R}\bigl|\Pr_\xi\bigl((D_t-wt)/(\sigma\sqrt t)\le a\bigr)-\Phi(a)\bigr|\to0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) A stationary law exists because $E_0$ is compact and the process is Feller, and Proposition~\ref{prop:couple} shows that there is only one. It has no wall by Lemma~\ref{lem:nowall}, so $v_q\le-\nu(V)$ by Theorem~\ref{thm:speed}, and $-V\le q$.
+
+(c) By Proposition~\ref{prop:couple}, $\sup_{E_0}|P_tV+w|\le2\phi(t)$, which is integrable, so $u$ is a uniform limit of continuous functions. Since $P_ru-u=-\int_0^r(P_sV+w)\,ds$ and $X_t-X_0-\int_0^tV(\xi_s)\,ds$ is a martingale, so is $M$. The function $g$ is continuous on $E_0$: with common clocks and coins, nearby initial states give the same front path on $[0,1]$ with high probability, $u$ is continuous and all moments are uniformly bounded. So $g$ is a uniform limit of functions of finitely many coordinates, and Proposition~\ref{prop:couple} gives the claim.
+
+(b) The increments $Y_j=M_j-M_{j-1}$ are bounded by the number of jumps of the front in $[j-1,j]$ plus $w+2\|u\|_\infty$, so $\E[e^{|Y_j|}\mid\mathcal F_{j-1}]\le C$, where $(\mathcal F_t)$ is generated by the clocks and coins up to time $t$. Since $e^y\le1+y+\tfrac12y^2e^{|y|}$ and $\E[Y_j\mid\mathcal F_{j-1}]=0$, $\E[e^{\beta Y_j}\mid\mathcal F_{j-1}]\le e^{C\beta^2}$ for real $\beta$ with $|\beta|\le1/2$. Chernoff's bound and Doob's inequality give $\Pr(\max_{j\le n}|M_j|\ge y)\le2e^{-y^2/(Cn)}$ for $0\le y\le Cn$. For non-integer $t$ add the jumps of one unit of time, which have Poisson tails, and use $|D_t-wt+M_t|\le2\|u\|_\infty$.
+
+(d) Suppose $\sigma=0$. Under $\nu$ the increments of $M$ are stationary and orthogonal, so $M_n=0$ almost surely for every integer $n$, and $|X_n-X_0+wn|\le2\|u\|_\infty$. But with probability at least $e^{-2n}>0$ there is no ring at $X_0-1$ or at $X_0$ during $[0,n]$, and then $X_n=X_0$. Hence $wn\le2\|u\|_\infty$ for all $n$, which is impossible. For the central limit theorem take integers $n\to\infty$ and arbitrary $\xi_n\in E_0$. We have $\E[Y_{j+1}^2\mid\mathcal F_j]=g(\xi_j)$, and $\frac1n\sum_{j<n}g(\xi_j)\to\sigma^2$ in $L^2$ uniformly in the initial state: in the expansion of the square the terms with $i<j$ are $\E\bigl[(g(\xi_i)-\sigma^2)(P_{j-i}g(\xi_i)-\sigma^2)\bigr]$, which are small when $j-i$ is large by (c). The fourth moments of the $Y_j$ are bounded, which gives the Lindeberg condition. By the martingale central limit theorem~\cite[Corollary~3.1]{HH80}, $M_n/(\sigma\sqrt n)$ converges to a standard normal variable. Finally $D_t-wt=-M_{\lfloor t\rfloor}+O(1)+(\text{jumps in }[\lfloor t\rfloor,t])$. The uniformity in $a$ follows from the continuity of $\Phi$.
+\end{proof}
+
+\section{The two ends and the edge of a cluster}\label{sec:ends}
+
+Each end of a finite cluster is a front. The two ends are not independent, but their martingales have asymptotically no common variation, which gives Theorem~\ref{thm:ends}. Theorem~\ref{thm:local} then follows from the limit theorem for one front and Proposition~\ref{prop:relax}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:ends}]
+The leftmost infected site $l_t$ is the front of a front process without a wall, and $r_t$ is the front of a mirrored one; all infected sites lie in $[l_t,r_t]$, and the last infected site cannot heal. Let $M^-$ and $M^+$ be the martingales of Proposition~\ref{prop:clt}(c) for these two fronts, both with respect to the filtration $(\mathcal F_t)$ of all clocks and coins, and $Y^\pm_{j+1}=M^\pm_{j+1}-M^\pm_j$. We show that for all real $\alpha,\beta$
+\begin{equation}\label{eq:bracket}
+\frac1n\sum_{j<n}\E\bigl[(\alpha Y^-_{j+1}+\beta Y^+_{j+1})^2\bigm|\mathcal F_j\bigr]\to(\alpha^2+\beta^2)\sigma^2\quad\text{in }L^1,
+\end{equation}
+uniformly in $\eta(0)$. The squares are treated as in the proof of Proposition~\ref{prop:clt}(d). It remains to show that $\frac1n\sum_{j<n}\E|C_j|\to0$, where $C_j=\E[Y^-_{j+1}Y^+_{j+1}\mid\mathcal F_j]$.
+
+Let $\varepsilon>0$. The function $u$ is continuous on the compact set of states without a wall, so there is $u_m$, depending only on $\xi(1),\dots,\xi(m)$, with $\|u-u_m\|_\infty\le\varepsilon$. Let $Z^\pm$ be $Y^\pm_{j+1}$ with $u_m$ in place of $u$; then $|Y^\pm_{j+1}-Z^\pm|\le2\varepsilon$. Choose $B$ large and then a margin $k$ large depending on $B$. Let $I^-=[l_j-k,\,l_j+m+k]$ and $I^+=[r_j-m-k,\,r_j+k]$. Run the dynamics on $I^-$ alone during $[j,j+1]$, starting from $\eta_j$, with the two neighbouring sites frozen as walls at their values at time $j$; compute $Z^-$ with the leftmost infected site of $I^-$ as front, put $0$ if there is none, and truncate to $[-B,B]$. Call the result $\tilde Z^-$, and define $\tilde Z^+$ in the same way.
+
+Let $\Pi$ be the number of jumps of the front in $[j,j+1]$, dominated by a Poisson variable of mean one, and $c_1=w+2\|u_m\|_\infty$, so that $|Z^\pm|\le\Pi+c_1$. Then $\tilde Z^\pm$ differs from $Z^\pm$ only if $|Z^\pm|>B$, or a chain of order $k$ successive rings enters from the edge of $I^\pm$, or the front makes order $k$ jumps. The last two events have a probability $p_k\to0$. Hence $\E[|\tilde Z^\pm-Z^\pm|^2\mid\mathcal F_j]\le h^2$, where
+\[
+h^2=\E\bigl[(\Pi+c_1)^2\ind\{\Pi+c_1>B\}\bigr]+\bigl(\E[(B+\Pi+c_1)^4]\,p_k\bigr)^{1/2}
+\]
+can be made small by the stated choice of $B$ and then $k$, and $\E[(\tilde Z^\pm)^2\mid\mathcal F_j]\le C$. If $r_j-l_j>2m+2k+2$, the intervals $I^-$ and $I^+$ are disjoint, so $\tilde Z^-$ and $\tilde Z^+$ are conditionally independent given $\mathcal F_j$. Since $\E[Y^\pm_{j+1}\mid\mathcal F_j]=0$, we get $|\E[\tilde Z^\pm\mid\mathcal F_j]|\le2\varepsilon+h$. Writing
+\[
+Y^-Y^+=\tilde Z^-\tilde Z^++(Y^--\tilde Z^-)Y^++\tilde Z^-(Y^+-\tilde Z^+)
+\]
+(indices $j+1$ omitted) and using the Cauchy--Schwarz inequality,
+\[
+|C_j|\le(2\varepsilon+h)^2+C(2\varepsilon+h)\qquad\text{on }\{r_j-l_j>2m+2k+2\},
+\]
+while $|C_j|\le C$ always. Now $r_j-l_j\ge D^-_j+D^+_j$, and by Proposition~\ref{prop:moment} $\Pr(D^-_j+D^+_j\le2m+2k+2)\to0$ as $j\to\infty$, uniformly in $\eta(0)$. So $\limsup_n\frac1n\sum_{j<n}\E|C_j|\le C'(\varepsilon+h)$. Choose $\varepsilon$ small, then $m$, $B$ and $k$; this gives~\eqref{eq:bracket}.
+
+The fourth moments give the Lindeberg condition. By the martingale central limit theorem~\cite[Corollary~3.1]{HH80}, applied along arbitrary sequences of initial configurations, and the Cram\'er--Wold device, $(M^-_n,M^+_n)/(\sigma\sqrt n)$ converges to a pair of independent standard normal variables. As in the proof of Proposition~\ref{prop:clt}(d), this gives the theorem.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+Let $f$ depend on the sites in $[-k_0,k_0]$, let $t$ be large, $s=(\log t)^5$, $M=\lceil20s\rceil$, $\ell=\lceil(\log t)^3\rceil$, and let $R$ be the rightmost infected site at time $t-s$. Then $R-r_0$ is the advance of a mirrored front process without wall, $x_t-r_0=wt+a\sqrt t+O(1)$, and $ws=o(\sqrt t)$. By Proposition~\ref{prop:clt}(d), $\Pr(R\ge x_t+M)\to\Phi(-a/\sigma)$, $\Pr(R\le x_t-M)\to\Phi(a/\sigma)$ and $\Pr(|R-x_t|<M)\to0$.
+
+On $\{R\le x_t-M\}$ the sites of $x_t+[-k_0,k_0]$ are healthy at time $t$, unless the front advances by $M-k_0$ during the last $s$ units of time, which has probability at most $e^{-cs}$.
+
+On $\{R\ge x_t+M\}$, every $y\in\Lambda=[x_t-M,x_t+M]$ lies between $r_0$ and $R$ and has therefore been infected by time $t-s$. By Corollary~\ref{cor:visited}, all $y\in\Lambda$ have $\dist_y(\eta_{t-s})\le\ell/28$, except with probability $o(1)$. Run the dynamics on $\Lambda$ with infected walls from $\eta_{t-s}$ for time $s$. By finite speed it agrees with $\eta$ on $x_t+[-k_0,k_0]$ except with probability $e^{-cs}$, and by Proposition~\ref{prop:relax} its law is within $\delta(2M+1,\ell,s)=o(1)$ of $\pi$.
+
+Adding the three cases gives the limit, uniformly in $\eta(0)$.
+\end{proof}
+
+\section{The cutoff profile}\label{sec:cutoff}
+
+The upper bounds come from the time at which every site has been infected, and the lower bounds from a healthy run of length $(\log L)^2$, which has negligible probability at equilibrium.
+
+\subsection{Two fronts from two infected sites}
+
+\begin{lemma}\label{lem:trap}
+Let $\eta$ be FA-1f on $\{1,\dots,L\}$ with an infected wall at $0$, or on $\Z$. Let $y$ be an infected site of $\eta(0)$ (the wall $0$ included), and $F^1$ the front process with an infected wall at $0$ (on $\Z$, without wall) whose initial configuration is that of $\eta(0)$ at the sites $\le y$ and healthy to the right of $y$, driven by the clocks and coins of $\eta$. Let $X^1_t$ be its rightmost infected site. If $x>y$, $\eta(0)=1$ on $(y,x]$, and $x$ is never infected in $\eta$ during $[0,T]$, then $X^1_t<x$ for all $t\le T$, and $\eta=F^1$ to the left of $x$.
+\end{lemma}
+
+\begin{proof}
+At time zero, $F^1=\eta$ to the left of and at $x$, and $F^1=1$ on $[x,\infty)$. We check that each ring preserves both facts. Sites to the right of $x$ have only healthy neighbours in $F^1$. Sites to the left of $x$ see the same neighbourhood in $\eta$ and $F^1$. At $x$ both are healthy; a ring with coin $1$ changes nothing, and a ring with coin $0$ can infect $x$ in $F^1$ only if $F^1_{x-1}=0$, because $F^1_{x+1}=1$; then $\eta_{x-1}=0$, and $x$ would be infected in $\eta$, which is excluded.
+\end{proof}
+
+The mirror statement holds for a front process $F^2$, moving to the left with leftmost infected site $X^2$, started from an infected site $y'>x$, with the wall at $L+1$ of $\eta$ (infected or healthy) as its wall. Hence, if $y<y'$ are consecutive infected sites of $\eta(0)$, walls included, $g=y'-y-1$ is the length of the healthy stretch between them, and $x$ in this stretch is not infected up to time $T$, then $X^1_t<x<X^2_t$ for $t\le T$. In particular the advances $D^1=X^1-y$ and $D^2=y'-X^2$ satisfy $D^1_T+D^2_T\le g-1$.
+
+\subsection{Reduction}
+Fix $a$ and put $\gamma=2w^{3/2}/\sigma$, $K=\lceil(\log L)^2\rceil$, $h_L=L^{1/4}$, $\ell=\lceil(\log L)^3\rceil$, $s=(\log L)^5$. Let $t$ be the time in the statement to be proved, $T_0=t-s$ and $T_1=T_0-h_L$. Say that a site is \emph{visited} by time $T$ if it is infected at some time in $[0,T]$, and let $\mathrm{Cov}$ be the event that every site is visited by $T_0$. All terms $o(1)$ below are uniform in $\eta(0)$. By Corollary~\ref{cor:visited} and a union bound, the probability that $\mathrm{Cov}$ holds and $\dist_x(\eta_{T_0})>\ell/28$ for some $x$ is $o(1)$. On the remaining part of $\mathrm{Cov}$, Proposition~\ref{prop:relax} applied at time $T_0$ for duration $s$ gives distance at most $\delta(L,\ell,s)=o(1)$. Hence, for the segments of Theorem~\ref{thm:cutoff} and, with $d^\circ_L$, for the cycle,
+\begin{equation}\label{eq:red}
+d_L(t)\le\sup_{\eta(0)}\Pr(\mathrm{Cov}^c)+o(1).
+\end{equation}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.8cm,y=0.62cm]
+\draw[->] (0,0)--(0,8.4) node[above] {time};
+\draw (0,0)--(14,0);
+\draw (14,0)--(14,8);
+\node[below] at (0,0) {$0$};
+\node[below] at (14,0) {$L+1$};
+\draw[thick] (0,0)--(0.6,0.7)--(1.4,1.2)--(1.6,2)--(2.9,2.6)--(3.5,3.5)--(4.6,4.1)--(4.9,4.9)--(6.2,5.5)--(6.7,6.2);
+\draw[thick] (14,0)--(13.2,0.8)--(12.9,1.5)--(11.6,2.1)--(11.1,3)--(9.9,3.5)--(9.6,4.4)--(8.3,5)--(8,5.7)--(7.3,6.2);
+\draw[dashed] (0,6.2)--(14,6.2) node[right] {$\tau$};
+\draw[dashed] (0,6.9)--(14,6.9) node[right] {$T_0$};
+\draw[dashed] (0,7.9)--(14,7.9) node[right] {$t$};
+\node at (7,2.5) {not visited};
+\end{tikzpicture}
+\caption{Schematic space-time picture for Theorem~\ref{thm:cutoff}(a). The two fronts advance independently until time $\tau$, when at most $K$ sites lie between them. The waiting time $h_L$ before $T_0$ suffices to visit those sites, and relaxation during $[T_0,t]$ takes the further time $s=(\log L)^5$.}
+\label{fig:spacetime}
+\end{figure}
+
+\subsection{Two infected walls}
+\begin{proof}[Proof of Theorem~\ref{thm:cutoff}(a)]
+Here $t=L/(2w)+a\sqrt L$; see Figure~\ref{fig:spacetime}. \emph{Upper bound.} Consider the healthy stretches between consecutive infected sites of $\eta(0)$, walls included; each has length $g\le L$. For one of them let $F^1,F^2$ be as above and $\tau=\inf\{r:D^1_r+D^2_r\ge g-K\}$. Then
+\[
+\Pr(\text{some }x\text{ in the stretch not visited by }T_0)\le\Pr(\tau>T_1)+\Pr(\tau\le T_1,\ \text{some }x\text{ not visited by }T_0).
+\]
+At time $\tau$ an unvisited $x$ satisfies $X^1<x<X^2$ and $X^2-X^1=g+1-D^1-D^2\le K+1$. So the second event requires that $F^1$ does not advance by $K+1$ during $[\tau,T_0]$, an interval of length at least $h_L$. By the strong Markov property and Proposition~\ref{prop:moment} this has probability at most $Ce^{\kappa(K+1)-\lambda h_L}=o(1/L)$.
+
+Before $\tau$ we have $X^2-X^1\ge K+2\ge3$, while a ring changes $F^1$ only at sites at most $X^1+1$ and $F^2$ only at sites at least $X^2-1$. So up to $\tau$ the pair $(F^1,F^2)$ has the jump rates of two independent processes $(\tilde F^1,\tilde F^2)$ with advances $\tilde D^1,\tilde D^2$, and $\tau$ has the law of the corresponding time $\tilde\tau$. Consequently
+\begin{equation}\label{eq:meet}
+\Pr(\tau>T_1)\le\Pr\bigl(\tilde D^1_{T_1}+\tilde D^2_{T_1}<g-K\bigr).
+\end{equation}
+If $g\le L/2$, then one of the two advances falls short of $wT_1$ by an amount of order $L$, and Proposition~\ref{prop:clt}(b) bounds~\eqref{eq:meet} by $Ce^{-cL}$. At most one stretch has $g>L/2$. For it, Proposition~\ref{prop:clt}(d) and independence give that $(\tilde D^1_{T_1}+\tilde D^2_{T_1}-2wT_1)/(\sigma\sqrt{2T_1})$ is asymptotically standard normal, while $(L-2wT_1)/(\sigma\sqrt{2T_1})\to-\gamma a$. Summing over the at most $L+1$ stretches, $\Pr(\mathrm{Cov}^c)\le\Phi(-\gamma a)+o(1)$, and~\eqref{eq:red} gives $\limsup d_L(t)\le\Phi(-\gamma a)$.
+
+\emph{Lower bound.} Start with all sites healthy, so that there is one stretch and $g=L$, and let $\tau=\inf\{r:D^1_r+D^2_r\ge L-K\}$. For $r<\tau$ the configuration equal to $F^1$ up to $X^1$, healthy between $X^1$ and $X^2$, and equal to $F^2$ from $X^2$ on is a trajectory of the segment dynamics with the same clocks: $X^2-X^1\ge K+2$, a ring changes at most one front, and every site sees the constraint it sees in its own half line process. So on $\{\tau>t\}$ the configuration $\eta_t$ has $K$ consecutive healthy sites. Under $\pi_L$ this has probability at most $Lp^K=o(1)$. Hence $d_L(t)\ge\Pr(\tau>t)-o(1)$, and $\Pr(\tau>t)=\Pr(\tilde\tau>t)$. Now
+\[
+\Pr(\tilde\tau>t)\ge\Pr\bigl(\tilde D^1_t+\tilde D^2_t<L-K-h_L\bigr)-\Pr\bigl(\tilde\tau\le t,\ \tilde D^1_t+\tilde D^2_t<L-K-h_L\bigr).
+\]
+In the last event one of the fronts retreats by at least $h_L/2$ after $\tilde\tau$, which by Proposition~\ref{prop:moment} has probability at most $Ce^{-\kappa h_L/2}$. The first term on the right tends to $\Phi(-\gamma a)$ by Proposition~\ref{prop:clt}(d) and independence.
+\end{proof}
+
+\subsection{The cycle}
+\begin{proof}[Proof of Theorem~\ref{thm:cutoff}(b)]
+Again $t=L/(2w)+a\sqrt L$. Take a healthy stretch of $\eta(0)$ of length $g$ between consecutive infected sites $y$ and $y'=y+g+1$, lifted to $\Z$; if there is only one infected site, $y'=y+L$. Let $\zeta$ be FA-1f on $\Z$ whose initial infected sites are the lifts in $[y',y+L]$ of those of $\eta(0)$, with extreme infected sites $l_r,r_r$, so that $r_0-l_0=L-g-1$. Let $\tau=\inf\{r:r_r-l_r\ge L-K-1\}$, that is, the first time the advances of the two ends of $\zeta$ add up to $g-K$. Up to $\tau$ drive the site $z$ of $\zeta$ by the clock of $z$ modulo $L$, and afterwards by new clocks. Before $\tau$ the sites where $\zeta$ can change lie in $[l-1,r+1]$, at most $L-K+1$ consecutive integers, hence distinct modulo $L$; so $\zeta$ has the law of FA-1f on $\Z$. For $r<\tau$ the healthy arc between $r_r$ and $l_r+L$ has at least $K+1\ge2$ sites, so the two ends of the arc are different sites of the cycle, and $\eta_r$ is the projection of $\zeta_r$ for all $r\le\tau$.
+
+\emph{Upper bound.} As in part (a) we bound, for each healthy stretch, the probability that $\tau>T_1$ and the probability that $\tau\le T_1$ while some site of the stretch is not visited by $T_0$. At time $\tau$ the unvisited sites of the stretch lie in the healthy arc, which then has at most $K$ sites. While such an $x$ stays healthy, the dynamics cut at $x$ has healthy walls, and the nearest infected site to one side of $x$, at distance at most $K+1$, is a front with a healthy wall, coupled as in the proof of Proposition~\ref{prop:persist}. By Proposition~\ref{prop:moment} it fails to advance by $K+1$ in time $h_L$ or more with probability at most $Ce^{\kappa(K+1)-\lambda h_L}$, and a union over at most $K$ sites gives $o(1/L)$. Next, $\Pr(\tau>T_1)\le\Pr(D^-_{T_1}+D^+_{T_1}<g-K)$, with the advances of the two ends of $\zeta$. For $g\le L/2$ this is at most $Ce^{-cL}$ by Proposition~\ref{prop:clt}(b); for the only possible $g>L/2$, Theorem~\ref{thm:ends} and the computation of part (a) give the bound $\Phi(-\gamma a)+o(1)$. With~\eqref{eq:red}, $\limsup d^\circ_L(t)\le\Phi(-\gamma a)$.
+
+\emph{Lower bound.} Start with a single infected site, so $g=L-1$ (Figure~\ref{fig:cycle}). On $\{\tau>t\}$ the healthy arc has at least $K+1$ sites, and $\pi^*(K\text{ consecutive healthy sites})\le Lp^K/q=o(1)$. As in part (a), $\Pr(\tau>t)\ge\Pr(D^-_t+D^+_t<L-1-K-h_L)-2Ce^{-\kappa h_L/2}$, and the first term tends to $\Phi(-\gamma a)$ by Theorem~\ref{thm:ends}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.15]
+\draw (0,0) circle (1.6);
+\draw[line width=3pt] (60:1.6) arc (60:200:1.6);
+\filldraw[fill=white] (60:1.6) circle (2.5pt) node[above right] {$r_r$};
+\filldraw[fill=white] (200:1.6) circle (2.5pt) node[left] {$l_r$};
+\filldraw (130:1.6) circle (2.5pt) node[above left] {initial site};
+\draw[->] (55:2) arc (55:25:2);
+\draw[->] (207:2) arc (207:237:2);
+\node at (0.15,-0.75) {healthy arc};
+\end{tikzpicture}
+\caption{The cycle started from one infected site. The two ends of the visited arc (thick) are the fronts of FA-1f on $\Z$ with the same clocks, up to the time when the healthy arc has about $K$ sites.}
+\label{fig:cycle}
+\end{figure}
+
+\subsection{One infected wall}
+\begin{proof}[Proof of Theorem~\ref{thm:cutoff}(c)]
+Here $t=L/w+a\sqrt L$. \emph{Upper bound.} Let $0=y_0<y_1<\dots<y_n\le L$ be the infected sites of $\eta(0)$, the wall at $0$ included. Consider the stretch between $y_j$ and $y_{j+1}$; here $F^1$ has an infected wall behind it and $F^2$ a healthy one. If some site of the stretch is not visited by $T_0$, then $D^1_{T_0}+D^2_{T_0}<L$. But $D^1_{T_0}\ge wT_0-L^{0.6}$ by Proposition~\ref{prop:clt}(b) and $D^2_{T_0}\ge v_1T_0$ by Proposition~\ref{prop:moment}, outside an event of probability $Ce^{-cL^{0.2}}$, and these two bounds add up to more than $L$. A union over at most $L$ stretches costs $o(1)$. It remains to treat the last stretch $(y_n,L]$: if a site $x$ in it is not visited by $T_0$, then $X^1<x$ by Lemma~\ref{lem:trap}, so $D^1_{T_0}<L-y_n\le L$. By Proposition~\ref{prop:clt}(d), $\Pr(D^1_{T_0}<L)\to\Phi(-w^{3/2}a/\sigma)$, since $(L-wT_0)/(\sigma\sqrt{T_0})\to-w^{3/2}a/\sigma$. Apply~\eqref{eq:red}.
+
+\emph{Lower bound.} Start with all sites healthy and let $F^1$ be the front from the wall at $0$. As long as $X^1\le L$, we have $\eta=F^1$ on $\{1,\dots,L\}$. So if $D^1_r<L-K$ for all $r\le t$, then $\eta_t$ has $K$ consecutive healthy sites. As in part (a),
+\[
+\Pr\Bigl(\sup_{r\le t}D^1_r<L-K\Bigr)\ge\Pr\bigl(D^1_t<L-K-h_L\bigr)-Ce^{-\kappa h_L}\to\Phi\bigl(-w^{3/2}a/\sigma\bigr).\qedhere
+\]
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item What are the asymptotics of $\sigma(q)$ as $q\downarrow0$? By~\cite[Theorem~1.5]{Shm} the speed $w$ is of order $q^2$. The constants of Proposition~\ref{prop:moment} come from a compactness argument, so the proof of Proposition~\ref{prop:clt} gives no bound on $\sigma$ that is explicit in $q$.
+\item Is the convergence of the configuration seen from the front exponentially fast? A trial in the proof of Proposition~\ref{prop:couple} succeeds with probability of order $e^{-3s_2}$, because three clocks are kept silent for a time $s_2$, and this limits the rate. For the East model the known rate is $O(e^{-t^\alpha})$ with $\alpha\in(0,1)$~\cite[Theorem~3.1]{GLM15}, obtained with a distinguished infected site that relies on the orientation of the constraint.
+\item How fast is the convergence in Theorem~\ref{thm:cutoff}? The proof uses the martingale central limit theorem in its qualitative form, without control of the error in the conditional variance.
+\item On boxes of $\Z^d$, $d\ge2$, a linear mixing time is conjectured for all $q>0$ and known for large $q$~\cite[Section~1.1]{MST25}. Is there cutoff? The proof above follows the leftmost infected site of a half line, and there is no such single point in higher dimension.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+This work received funding from the European Research Council (ERC) under the Horizon Europe program of the European Union, grant agreement No.~101041711, from the Israel Science Foundation under grant 4101/25, from Convex Nexus Capital, and from Axia through the BRAG Research Partnership. Google Cloud provided part of the computational resources through its education credits program (credit 530550103).
+
+\section*{Data and code availability}
+
+The proofs use no data and no code.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Convex Nexus Capital and has a management role there.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+Generative AI systems produced the theorems, the proofs and the text of this paper, within a research project on the use of AI to prove open problems. AI agents running Anthropic's Claude Sonnet obtained Theorems~\ref{thm:front}, \ref{thm:cutoff}, \ref{thm:ends} and~\ref{thm:local} with their proofs, and further such agents refereed them. An agent running Anthropic's Claude that had taken no part re-derived the proofs. An agent running Claude Sonnet 5.6 wrote the present text. It compared with their sources the statements taken from~\cite{Shm} and from~\cite{BCMRT13,BDT19,Ert22}. It did the same for those taken from~\cite{GLM15,MST25}. No proof assistant was used. The expectation that cutoff holds at every density is stated by Martinelli, Shapira and Toninelli~\cite{MST25}. The block relaxation argument and the estimates for segments are due to Blondel, Cancrini, Martinelli, Roberto and Toninelli~\cite{BCMRT13}, the coupling behind the front to Blondel, Deshayes and Toninelli~\cite{BDT19}, the passage from a front limit theorem to a Gaussian profile to Ganguly, Lubetzky and Martinelli~\cite{GLM15}, and the two-front picture of the finite segment to Ertul~\cite{Ert22}. The speed bound and the distance estimate come from the author's earlier paper~\cite{Shm}. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\appendix
+
+\section{Notation}\label{app:notation}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.66\textwidth}l@{}}
+\toprule
+Symbol & Meaning & Section\\
+\midrule
+\endhead
+$q$, $p=1-q$ & probability that a coin is $0$ (infected), $1$ (healthy) & \ref{sec:intro}\\
+$\pi$, $\pi_L$, $\pi^*$ & product measure; its restriction to a segment; its conditioning on the cycle & \ref{sec:intro}\\
+$d_L(t)$, $d^\circ_L(t)$ & worst case total variation distance on the segment, on the cycle & \ref{sec:intro}\\
+wall & frozen boundary site, infected or healthy & \ref{sec:intro}\\
+$X_t$, $D_t$, $\xi_t$ & front, its advance, configuration seen from it & \ref{sec:intro}, \ref{sec:fronts}\\
+$a_q$, $v_q$ & $-\log(1-q)$; the speed bound~\eqref{eq:vq} & \ref{sec:intro}\\
+$\nu$, $w$, $\sigma$ & stationary law seen from the front; speed; diffusion coefficient & \ref{sec:intro}\\
+$\Phi$ & standard normal distribution function & \ref{sec:intro}\\
+$C$, $c$ & positive constants depending only on $q$ & \ref{sec:intro}\\
+$\bar q$ & threshold density of~\cite{Ert22,BDT19} & \ref{sec:intro}\\
+$\Omega^*$ & configurations on the cycle with an infected site & \ref{sec:intro}\\
+$l_t$, $r_t$, $D^\pm_t$ & leftmost and rightmost infected sites; their advances & \ref{sec:intro}\\
+$E$, $E_0$, $\ws_0$, $\ws_1$ & states seen from a front; those without healthy wall; wall symbols & \ref{sec:fronts}\\
+$V$ & drift of the front & \ref{sec:fronts}\\
+$\kappa$, $\lambda$, $v_1$ & constants of Proposition~\ref{prop:moment} & \ref{sec:fronts}\\
+$\dist_x(\eta)$ & distance from $x$ to the nearest infected site & \ref{sec:fronts}\\
+$\delta(L,\ell,s)$ & relaxation error of Proposition~\ref{prop:relax} & \ref{sec:blocks}\\
+$\phi(t)$, $c_0$ & mixing rate and window of Proposition~\ref{prop:couple} & \ref{sec:seen}\\
+$u$, $M_t$, $g$ & corrector, martingale, its conditional variance & \ref{sec:seen}\\
+$\mathcal F_t$ & clocks and coins up to time $t$ & \ref{sec:seen}\\
+$\tau$ & first time the advances of two fronts nearly fill a healthy stretch & \ref{sec:cutoff}\\
+$\gamma$, $K$, $h_L$ & $2w^{3/2}/\sigma$; $\lceil(\log L)^2\rceil$; $L^{1/4}$ & \ref{sec:cutoff}\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\begin{thebibliography}{99}
+
+\bibitem{BCMRT13}
+O.~Blondel, N.~Cancrini, F.~Martinelli, C.~Roberto and C.~Toninelli,
+\emph{Fredrickson--Andersen one spin facilitated model out of equilibrium},
+Markov Process. Related Fields \textbf{19} (2013), 383--406. \url{https://arxiv.org/abs/1205.4584}
+
+\bibitem{BDT19}
+O.~Blondel, A.~Deshayes and C.~Toninelli,
+\emph{Front evolution of the Fredrickson--Andersen one spin facilitated model},
+Electron. J. Probab. \textbf{24} (2019), no.~1. \url{https://arxiv.org/abs/1803.08761}
+
+\bibitem{CMRT09}
+N.~Cancrini, F.~Martinelli, C.~Roberto and C.~Toninelli,
+\emph{Facilitated spin models: recent and new results},
+in: Methods of Contemporary Mathematical Statistical Physics, Lecture Notes in Math. \textbf{1970}, Springer, Berlin, 2009, 307--340. \url{https://doi.org/10.1007/978-3-540-92796-9_7}
+
+\bibitem{DSC96}
+P.~Diaconis and L.~Saloff-Coste,
+\emph{Logarithmic Sobolev inequalities for finite Markov chains},
+Ann. Appl. Probab. \textbf{6} (1996), 695--750. \url{https://doi.org/10.1214/aoap/1034968224}
+
+\bibitem{Ert22}
+A.~Ertul,
+\emph{Cutoff for the Fredrickson--Andersen one spin facilitated model},
+ALEA Lat. Am. J. Probab. Math. Stat. \textbf{19} (2022), 511--536. \url{https://arxiv.org/abs/2103.00019}
+
+\bibitem{FA84}
+G.~H.~Fredrickson and H.~C.~Andersen,
+\emph{Kinetic Ising model of the glass transition},
+Phys. Rev. Lett. \textbf{53} (1984), 1244--1247. \url{https://doi.org/10.1103/PhysRevLett.53.1244}
+
+\bibitem{GLM15}
+S.~Ganguly, E.~Lubetzky and F.~Martinelli,
+\emph{Cutoff for the East process},
+Comm. Math. Phys. \textbf{335} (2015), 1287--1322. \url{https://doi.org/10.1007/s00220-015-2316-x}
+
+\bibitem{Gross}
+L.~Gross,
+\emph{Logarithmic Sobolev inequalities},
+Amer. J. Math. \textbf{97} (1975), 1061--1083. \url{https://doi.org/10.2307/2373688}
+
+\bibitem{HH80}
+P.~Hall and C.~C.~Heyde,
+\emph{Martingale Limit Theory and its Application},
+Academic Press, New York, 1980.
+
+\bibitem{HTbook}
+I.~Hartarsky and C.~Toninelli,
+\emph{Kinetically Constrained Models},
+SpringerBriefs in Mathematical Physics, Springer, 2025. \url{https://arxiv.org/abs/2412.13634}
+
+\bibitem{MST25}
+F.~Martinelli, A.~Shapira and C.~Toninelli,
+\emph{Long time behaviour of one facilitated kinetically constrained models: results and open problems},
+preprint, 2025. \url{https://arxiv.org/abs/2510.20461}
+
+\bibitem{Shm}
+Y.~Shmalo,
+\emph{Exponential local relaxation of the one-dimensional Fredrickson--Andersen model at every density},
+preprint, 2026. \url{https://doi.org/10.5281/zenodo.24937729}
+
+\end{thebibliography}
+
+\end{document}
